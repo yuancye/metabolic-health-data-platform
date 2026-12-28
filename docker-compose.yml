@@ -1,0 +1,21 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: metabolic-postgres
+    environment:
+      POSTGRES_USER: metabolic
+      POSTGRES_PASSWORD: metabolic_dev
+      POSTGRES_DB: metabolic_health
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metabolic -d metabolic_health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

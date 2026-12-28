@@ -1,0 +1,4 @@
+requests>=2.32,<3 # HTTP requests
+psycopg[binary]>=3.2,<4 #  PostgreSQL
+python-dotenv>=1.0,<2 # loading environment variables from .env file
+pytest>=8,<10 # testing
